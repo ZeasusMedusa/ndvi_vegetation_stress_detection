@@ -12,9 +12,13 @@ from .processing import (
     compute_assessment,
     compute_stress_map,
     compute_vegetation_stats,
+    create_analysis_explanation,
+    extract_stress_clusters,
+    get_thresholds,
     make_ndvi_preview_png,
+    make_stress_clusters_png,
     make_stress_map_png,
-    make_vegetation_mask,
+    make_vegetation_masks,
     normalize_ndvi,
     read_ndvi_file,
     summarize_classes,
@@ -70,18 +74,30 @@ def _analyze_temp_file(path: str) -> dict[str, Any]:
     raw_ndvi = read_ndvi_file(path)
     normalized_ndvi = normalize_ndvi(raw_ndvi)
     stats = compute_vegetation_stats(normalized_ndvi)
-    vegetation_mask = make_vegetation_mask(normalized_ndvi)
-    stress_map = compute_stress_map(normalized_ndvi, stats["median_ndvi"], vegetation_mask)
-    class_map = classify_stress(stress_map, vegetation_mask)
-    class_percentages = summarize_classes(class_map, vegetation_mask)
+    vegetation_masks = make_vegetation_masks(normalized_ndvi)
+    classification_mask = vegetation_masks["classification_mask"]
+    stress_map = compute_stress_map(normalized_ndvi, stats["median_ndvi"], classification_mask)
+    class_map = classify_stress(stress_map, classification_mask)
+    class_percentages = summarize_classes(class_map, classification_mask)
+    assessment = compute_assessment(class_percentages)
+    clusters = extract_stress_clusters(class_map, normalized_ndvi, classification_mask)
 
     return {
         "stats": stats,
+        "thresholds": get_thresholds(),
         "class_percentages": class_percentages,
-        "assessment": compute_assessment(class_percentages),
+        "assessment": assessment,
+        "explanation": create_analysis_explanation(stats, class_percentages, assessment),
+        "clusters": clusters,
         "images": {
             "ndvi_preview": make_ndvi_preview_png(normalized_ndvi),
             "stress_map": make_stress_map_png(class_map),
+            "stress_clusters": make_stress_clusters_png(
+                class_map,
+                normalized_ndvi,
+                classification_mask,
+                clusters,
+            ),
         },
     }
 

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NDVI Stress Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero__copy">
+          <p class="eyebrow">Локальный анализ GeoTIFF</p>
+          <h1 id="page-title">NDVI-карта стресса растительности</h1>
+          <p class="hero__lead">
+            Загрузите готовый NDVI GeoTIFF, чтобы увидеть preview, карту классов стресса,
+            статистику по растительности и итоговую оценку состояния поля.
+          </p>
+        </div>
+
+        <form class="upload-card" id="analyze-form">
+          <label class="file-drop" for="ndvi-file">
+            <span class="file-drop__label">Файл NDVI</span>
+            <span class="file-drop__name" id="file-name">Выберите .tif или .tiff</span>
+            <input id="ndvi-file" name="ndvi" type="file" accept=".tif,.tiff">
+          </label>
+
+          <button class="button" id="analyze-button" type="submit" disabled>
+            Анализировать
+          </button>
+
+          <p class="upload-card__hint">
+            Поддерживается GeoTIFF с готовым NDVI в первом raster band.
+          </p>
+        </form>
+      </section>
+
+      <div class="status-line" id="loading" role="status" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        Идёт обработка NDVI-файла...
+      </div>
+
+      <section class="error-panel" id="error-panel" aria-live="polite" hidden>
+        <strong>Не удалось выполнить анализ</strong>
+        <p id="error-message"></p>
+      </section>
+
+      <section class="results" id="results" aria-labelledby="results-title" hidden>
+        <div class="section-heading">
+          <p class="eyebrow">Результат</p>
+          <h2 id="results-title">Сводка по полю</h2>
+        </div>
+
+        <article class="assessment-card">
+          <span class="assessment-card__label">Итоговая оценка</span>
+          <p id="assessment-text"></p>
+        </article>
+
+        <div class="image-grid">
+          <figure class="image-card">
+            <figcaption>NDVI preview</figcaption>
+            <img id="ndvi-preview" alt="Preview NDVI raster в оттенках яркости">
+          </figure>
+          <figure class="image-card">
+            <figcaption>Stress class map</figcaption>
+            <img id="stress-map" alt="Карта классов угнетённости растительности">
+          </figure>
+        </div>
+
+        <section class="legend-card" aria-labelledby="legend-title">
+          <h3 id="legend-title">Легенда классов</h3>
+          <ul class="legend-list">
+            <li><span class="legend-swatch legend-swatch--background"></span>Фон / NDVI ≤ 0.2</li>
+            <li><span class="legend-swatch legend-swatch--normal"></span>Норма</li>
+            <li><span class="legend-swatch legend-swatch--low"></span>Низкий стресс</li>
+            <li><span class="legend-swatch legend-swatch--medium"></span>Средний стресс</li>
+            <li><span class="legend-swatch legend-swatch--high"></span>Высокий стресс</li>
+          </ul>
+        </section>
+
+        <div class="table-grid">
+          <section class="table-card" aria-labelledby="stats-title">
+            <h3 id="stats-title">Статистика NDVI</h3>
+            <table>
+              <tbody id="stats-table"></tbody>
+            </table>
+          </section>
+
+          <section class="table-card" aria-labelledby="classes-title">
+            <h3 id="classes-title">Доли классов</h3>
+            <table>
+              <tbody id="classes-table"></tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

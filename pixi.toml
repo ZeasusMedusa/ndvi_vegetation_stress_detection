@@ -1,0 +1,25 @@
+[workspace]
+authors = ["ZeasusMedusa <wowvalentinwot@gmail.com>"]
+channels = ["conda-forge"]
+name = "ndvi_vegetation_stress_detection"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[dependencies]
+python = ">=3.11"
+fastapi = "*"
+uvicorn = "*"
+rasterio = "*"
+numpy = "*"
+opencv = "*"
+pillow = "*"
+python-multipart = "*"
+
+[feature.prod.dependencies]
+
+[environments]
+prod = ["prod"]
+
+[tasks]
+dev = "uvicorn app.main:app --reload --host 127.0.0.1 --port 8000"
+start = "uvicorn app.main:app --host 0.0.0.0 --port 8000"

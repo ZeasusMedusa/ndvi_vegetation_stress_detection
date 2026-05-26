@@ -1,0 +1,8 @@
+.pixi/
+.git/
+__pycache__/
+*.pyc
+.env
+.venv/
+node_modules/
+.omo/

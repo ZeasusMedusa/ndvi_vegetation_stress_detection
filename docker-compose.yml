@@ -1,0 +1,6 @@
+services:
+  app:
+    build: .
+    image: ndvi-stress-detection
+    ports:
+      - "8000:8000"

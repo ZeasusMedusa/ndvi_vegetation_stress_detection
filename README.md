@@ -351,6 +351,19 @@ If `docker-compose.yml` is present, you can also check:
 docker compose up --build
 ```
 
+## Scientific basis and limitations of the NDVI stress heuristic
+
+This project uses NDVI as a field-relative screening and visualization heuristic for possible vegetation stress and within-field heterogeneity. It does not diagnose the exact cause of crop stress.
+
+- `NDVI > 0.2` is a reasonable coarse vegetation mask because official NASA and USGS NDVI guidance describes very low NDVI values as non-vegetated or barren surfaces, while sparse vegetation commonly starts around the `0.2..0.3` range.
+- The stress score compares each vegetation pixel with the current field median, so it highlights weaker zones inside the same image. This is related to the broader remote-sensing idea of relative vegetation condition and NDVI anomaly-style monitoring.
+- The fixed stress thresholds `0.10`, `0.25`, and `0.45`, and the problem-area thresholds `15%` and `30%`, are empirical engineering defaults for screening. They are not universal agronomic severity standards and should be calibrated for crop, growth stage, sensor, season, and local field conditions.
+- Density-based problem zones are visualization metadata only. They make spatial patterns easier to inspect but do not change the core statistics, class percentages, or final assessment.
+
+Interpret the output as `field-relative vegetation heterogeneity and possible stress zones`, not as confirmed disease, drought, nutrient deficiency, yield loss, or any other direct diagnosis. Stronger agronomic conclusions require local calibration, temporal NDVI history, additional RGB/RedEdge/NIR or thermal features, other vegetation indices such as NDRE, GNDVI, SAVI, or EVI, weather and soil context, and field validation.
+
+Key supporting references: NASA Earth Observatory and NASA Earthdata NDVI overviews, USGS Landsat NDVI guidance, Kogan (1995) on VCI/VHI-style relative vegetation condition monitoring, FAO ASIS for affected-area vegetation health summaries, and Radočaj et al. (2023) on vegetation indices in precision agriculture.
+
 ## Method limitations
 
 NDVI shows zones of possible vegetation stress, but it does not identify the exact cause. Identifying the cause requires additional indices, RGB/RedEdge/NIR features, image history, and field validation.
